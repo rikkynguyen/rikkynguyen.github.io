@@ -1,5 +1,5 @@
 {
-  "commit": "e72847b33a8fa448b11fc25203c3cb15773b49cc",
+  "commit": "15c2d17be2b6b58a709f005ade21e41176d73aa2",
   "assets": {
     "male": {
       "path": "assets/male-7d201a8e93ff.glb",
@@ -47,6 +47,11 @@
       "path": "assets/animal-tiger-public-1d6920ffae3c.glb",
       "bytes": 106812,
       "sha256": "1d6920ffae3cc64a655f41bdeaa9a978532e32018f02abc2a9d051dd6d548976"
+    },
+    "tiger-approved": {
+      "embedded": true,
+      "bytes": 1183008,
+      "sha256": "4964adbdb42602d860a3bc71b6b9cfde12c815932963e76126f966d647579d93"
     },
     "pig": {
       "path": "assets/animal-pig-bdf5e149a974.fbx",
