@@ -1,5 +1,5 @@
 {
-  "commit": "dae1cc3c6f54a9c74cf160e39509648f4fae3a39",
+  "commit": "ebc80732cfa27557b5ceb4828a5dedf4875bcf88",
   "assets": {
     "male": {
       "path": "assets/male-7d201a8e93ff.glb",
@@ -14,9 +14,9 @@
   },
   "animals": {
     "buffalo": {
-      "path": "assets/animal-buffalo-aaecac7391da.glb",
+      "path": "assets/animal-buffalo-15ecd7c635f4.glb",
       "bytes": 1863948,
-      "sha256": "aaecac7391da66829a408ab2617833a988518ca9c8b8b2be2d5e8d45ee4c63f5"
+      "sha256": "15ecd7c635f4ef1a8b139c8be2a66dd87b72766b190b2cac3893c5858182e5bf"
     },
     "deer": {
       "path": "assets/animal-deer-c819bfedd307.glb",
@@ -57,6 +57,66 @@
       "path": "assets/animal-pig-bdf5e149a974.fbx",
       "bytes": 360156,
       "sha256": "bdf5e149a974ffc2431546f30ea568d7c41f916d7bd87187f1532c45778a9a23"
+    },
+    "goat-vinish": {
+      "path": "assets/animal-goat-vinish-8a784dcb1f53.glb",
+      "bytes": 1116732,
+      "sha256": "8a784dcb1f53c7c92b21bf33f806fb6da25dcdfe4529a84ab939e37e7eafc1b2",
+      "triangles": 16113,
+      "sourceTriangles": 60951,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Trot",
+        "Gallop",
+        "Graze",
+        "Rear"
+      ]
+    },
+    "great-egret-vinish": {
+      "path": "assets/animal-great-egret-vinish-cecbdd3ccbcd.glb",
+      "bytes": 1149808,
+      "sha256": "cecbdd3ccbcd5ffa375d2531f40347a6e3ab84b8ae1e64b15c76a3f6b042d690",
+      "triangles": 13055,
+      "sourceTriangles": 48558,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Peck",
+        "Call",
+        "Fly",
+        "Glide"
+      ]
+    },
+    "white-stork-vinish": {
+      "path": "assets/animal-white-stork-vinish-c65650af06f8.glb",
+      "bytes": 1129816,
+      "sha256": "c65650af06f885a7981ee225edc99c4c23a858e86d92f86ff283fe3d8491455b",
+      "triangles": 13056,
+      "sourceTriangles": 48559,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Peck",
+        "Call",
+        "Fly",
+        "Glide"
+      ]
+    },
+    "white-stork-sky": {
+      "path": "assets/animal-white-stork-sky-0e864f133a8c.glb",
+      "bytes": 896320,
+      "sha256": "0e864f133a8c3ab72c3f4bda52aa21e61ad0d4a0febb5b149f717e9cb291c365",
+      "triangles": 6236,
+      "sourceTriangles": 48559,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Peck",
+        "Call",
+        "Fly",
+        "Glide"
+      ]
     }
   }
 }
