@@ -21,3 +21,26 @@
 .contact p{font-weight:500;line-height:1.65}
 .foot{font-size:13px;font-weight:500;line-height:1.55}
 @media(max-width:520px){.caption{font-size:12px}.note-card p{font-size:16px}.case-page .case-meta strong{overflow-wrap:anywhere}}
+
+/* Display typography — expressive headlines, unchanged reading typography. */
+:root{--display-font:"Bricolage Grotesque",Inter,Arial,sans-serif}
+h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;font-stretch:100%;letter-spacing:-.03em}
+.hero h1,.case-page h1,.contact h2{font-family:var(--display-font);font-weight:800;line-height:.98;letter-spacing:-.04em;font-stretch:95%;font-variation-settings:"opsz" 96}
+.hero h1{font-size:clamp(44px,5.8vw,96px)}
+.hero h1,.hero h1 span{overflow-wrap:normal}
+.section-head h2,.about h2,.case-page .case-section h2{font-family:var(--display-font);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.project-meta h3,.note-card h3,.play-copy h3,.career-summary h3,.experience h3{font-family:var(--display-font);font-weight:700;line-height:1.15;letter-spacing:-.03em}
+.career-summary h3{max-width:13ch}
+.note-card h3{font-weight:650;line-height:1.2}
+@media(max-width:850px){.career-summary h3{max-width:none}}
+@media(max-width:760px){.hero h1{font-size:clamp(40px,10vw,76px)}.hero h1,.case-page h1,.contact h2{font-variation-settings:normal}.hero h1{letter-spacing:-.04em}}
+/* Portrait composition: reserve headroom above a shorter geometric frame.
+   The original PNG has an alpha channel; no clipping mask on the person. */
+.hero-visual{min-width:0;padding-top:14%}
+.hero-visual .visual{aspect-ratio:1.28;overflow:visible}
+.hero-visual .portrait{inset:auto 0 0;height:116%;display:flex;align-items:flex-end;justify-content:center;overflow:visible;clip-path:none}
+.hero-visual .portrait img{display:block;width:auto;height:100%;max-width:88%;object-fit:contain;object-position:center bottom;mix-blend-mode:normal}
+.hero-visual .visual .tag{max-width:29%;line-height:1.45;overflow-wrap:normal;left:clamp(8px,2vw,15px);top:clamp(8px,2vw,15px)}
+.hero-visual .visual .index{right:clamp(8px,2vw,12px)}
+@media(max-width:760px){.hero-visual{padding-top:12%}.hero-visual .visual{aspect-ratio:1.4}}
+@media(max-width:520px){.hero-visual .visual .tag{font-size:11px;letter-spacing:.025em;padding:4px 6px;max-width:30%}.hero-visual .visual .index{font-size:11px;padding:4px 6px}}
