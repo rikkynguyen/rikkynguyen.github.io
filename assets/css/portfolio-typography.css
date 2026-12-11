@@ -44,3 +44,40 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .hero-visual .visual .index{right:clamp(8px,2vw,12px)}
 @media(max-width:760px){.hero-visual{padding-top:12%}.hero-visual .visual{aspect-ratio:1.4}}
 @media(max-width:520px){.hero-visual .visual .tag{font-size:11px;letter-spacing:.025em;padding:4px 6px;max-width:30%}.hero-visual .visual .index{font-size:11px;padding:4px 6px}}
+
+/* Portfolio interactions — device-independent SVG arrows and directional motion. */
+.arrow-icon{display:inline-block;flex:0 0 auto;width:1em;height:1em;vertical-align:-.12em;transition:transform 280ms cubic-bezier(.2,.75,.25,1);pointer-events:none}
+.arrow-icon.arrow{width:24px;height:24px;color:var(--blue);font-size:24px}
+.archive-row .arrow-icon{width:20px;height:20px;justify-self:end}
+.primary .arrow-icon{width:19px;height:19px}
+.nav .arrow-icon,.textlink .arrow-icon{width:15px;height:15px}
+.textlink{display:inline-flex;align-items:center;gap:6px;width:fit-content;transition:color 180ms ease}
+.nav a:last-child{display:inline-flex;align-items:center;gap:6px}
+.arrow-ne{--arrow-x:3px;--arrow-y:-3px}
+.arrow-se{--arrow-x:3px;--arrow-y:3px}
+.arrow-w{--arrow-x:-3px;--arrow-y:0px}
+.primary,.menu-toggle,.dialog-header button,.nav a:last-child{position:relative;isolation:isolate;overflow:hidden;transition:color 260ms ease,border-color 260ms ease,transform 160ms ease}
+.primary{--wipe-color:var(--ink);background:var(--blue);color:#fff}
+.primary:hover{background:var(--blue);color:#fff}
+.primary::before,.menu-toggle::before,.dialog-header button::before,.nav a:last-child::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wipe-color,var(--blue));transform:scaleX(0);transform-origin:left center;transition:transform 360ms cubic-bezier(.22,.68,.18,1);pointer-events:none}
+:is(.primary,.menu-toggle,.dialog-header button,.nav a:last-child):focus-visible::before{transform:scaleX(1)}
+:is(.primary,.menu-toggle,.dialog-header button,.nav a:last-child):focus-visible{color:#fff;border-color:var(--blue)}
+:is(a,button):focus-visible .arrow-icon{transform:translate(var(--arrow-x,0),var(--arrow-y,0))}
+@media(hover:hover) and (pointer:fine){
+  :is(.primary,.menu-toggle,.dialog-header button,.nav a:last-child):hover::before{transform:scaleX(1)}
+  :is(.primary,.menu-toggle,.dialog-header button,.nav a:last-child):hover{color:#fff;border-color:var(--blue)}
+  :is(a,button):hover .arrow-icon{transform:translate(var(--arrow-x,0),var(--arrow-y,0))}
+}
+:is(.primary,.menu-toggle,.dialog-header button):active{transform:scale(.98)}
+:is(a,button):active .arrow-icon{transform:translate(var(--arrow-x,0),var(--arrow-y,0))}
+@media(max-width:520px){
+  .nav a:last-child::before{display:none}
+  .nav a:last-child:hover,.nav a:last-child:focus-visible{color:var(--blue)}
+  .project-meta .arrow-icon{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .arrow-icon,.primary,.menu-toggle,.dialog-header button,.nav a:last-child,
+  .primary::before,.menu-toggle::before,.dialog-header button::before,.nav a:last-child::before{transition:none!important}
+  :is(a,button):is(:hover,:active,:focus-visible) .arrow-icon,
+  :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
+}
