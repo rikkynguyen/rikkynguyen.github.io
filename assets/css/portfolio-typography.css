@@ -81,3 +81,19 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   :is(a,button):is(:hover,:active,:focus-visible) .arrow-icon,
   :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
 }
+
+/* Hero depth — the foreground slash is an exact portion of the original
+   R mark, not a new stripe. Both SVG layers share the same coordinate system.
+   Keep the lower point on the frame edge and reserve space above the frame. */
+.hero-visual{padding-top:24%}
+.hero-visual .visual .bigmark{
+  width:100%;height:130%;top:-30%;right:0;
+  color:var(--blue);opacity:1;pointer-events:none;
+}
+.hero-visual .visual .bigmark-back{z-index:1}
+.hero-visual .visual .portrait{z-index:2}
+.hero-visual .visual .bigmark-front{z-index:3}
+.hero-visual .visual .tag,.hero-visual .visual .index{z-index:4}
+@media(max-width:760px){
+  .hero-visual{padding-top:22%}
+}
