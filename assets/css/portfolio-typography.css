@@ -127,3 +127,13 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   .case-page .case-showcase .showcase-mobile.showcase-pair .showcase-item{flex-basis:100%;max-width:320px}
   .case-page .case-showcase .case-gallery{gap:30px}
 }
+
+/* BankON: preserve the original student-era artwork; no artificial device frame. */
+.bankon-feature{margin:clamp(24px,4vw,40px) 0}
+.bankon-art{background:#e0e6ed}
+.bankon-art .bankon-original{display:block;width:100%;height:auto}
+.bankon-art [hidden],.bankon-thumb [hidden]{display:none!important}
+.bankon-feature figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;padding-top:14px;color:var(--muted)}
+.bankon-thumb{display:block;width:100%;min-width:0}
+.archive-row .bankon-thumb img{display:block;width:100%;height:48px;object-fit:contain;background:#132d34}
+@media(max-width:760px){.archive-row .bankon-thumb img{height:40px}}
