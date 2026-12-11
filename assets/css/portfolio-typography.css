@@ -1,0 +1,23 @@
+/* Portfolio V2 — readable supporting typography. Loaded after page styles. */
+:root{--muted:#474e5d;--label-ink:#203ac7}
+.mono{font-family:"IBM Plex Mono","Courier New",monospace;font-size:12px;font-weight:600;line-height:1.55;letter-spacing:.045em}
+.eyebrow,.principle .mono,.note-card .mono,.play-copy .mono,.work-note .mono,.case-section .mono,.career-label,.career-panel .job-current .job-period{color:var(--label-ink)}
+.caption{font-size:12px;flex-wrap:wrap;gap:6px 15px}
+.intro,.section-head p,.about p,.play-copy p,.experience p,.project-description{font-weight:500;line-height:1.65}
+.note-card p{font-size:16px;font-weight:500;line-height:1.65;color:var(--muted)}
+.note-card h3{line-height:1.2;margin-bottom:12px}
+.project-meta p,.archive-row .category,.work-note p,.career-credentials dd span,.career-panel .job small,.job small{font-size:14px;font-weight:500;line-height:1.6;color:var(--muted)}
+.capabilities{font-size:14px;font-weight:500}
+.meta-chip{font-size:12px;font-weight:500;line-height:1.5}
+.career-credentials dt,.career-panel .job .job-period{color:var(--muted)}
+.career-panel .job-current .job-period{color:var(--label-ink)}
+.career-history h4{font-weight:600}
+.case-page .case-meta span{font-size:12px;font-weight:600;letter-spacing:.045em;line-height:1.5}
+.case-page .case-meta strong{font-size:15px;line-height:1.5}
+.case-page .lead,.case-page .case-section p{font-weight:500;line-height:1.65}
+.case-page .case-section p{font-size:16px}
+.case-page .case-caution{font-size:14px;font-weight:500;line-height:1.65}
+.contact p,.foot,.contact .mono{color:#fff}
+.contact p{font-weight:500;line-height:1.65}
+.foot{font-size:13px;font-weight:500;line-height:1.55}
+@media(max-width:520px){.caption{font-size:12px}.note-card p{font-size:16px}.case-page .case-meta strong{overflow-wrap:anywhere}}
