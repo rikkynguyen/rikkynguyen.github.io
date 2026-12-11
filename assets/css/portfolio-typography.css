@@ -191,15 +191,35 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   overflow-x:auto;
   overflow-y:hidden;
   overscroll-behavior-x:contain;
-  padding:8px 6px 20px;
-  scroll-padding-inline:6px;
+  /* A scroll container clips both axes; reserve space for the shadow
+     rather than relying on overflow-y: visible (which computes to auto). */
+  --showcase-bleed:min(var(--grid, 22px), 48px);
+  --showcase-shadow-inset:max(34px, var(--showcase-bleed));
+  padding:36px var(--showcase-shadow-inset) 36px;
+  scroll-padding-inline:var(--showcase-shadow-inset);
   scroll-snap-type:x proximity;
   scrollbar-width:thin;
   scrollbar-color:#9297a4 transparent;
   -webkit-overflow-scrolling:touch;
 }
 .case-page .case-showcase .mobile-showcase,
-.case-page .a2-solution .mobile-showcase{gap:clamp(16px,2.5vw,28px)}
+.case-page .a2-solution .mobile-showcase{
+  gap:clamp(16px,2.5vw,28px);
+  /* Extend the scrollport into the existing page gutters, never beyond them. */
+  width:calc(100% + var(--showcase-bleed) + var(--showcase-bleed));
+  max-width:none;
+  margin-inline:calc(0px - var(--showcase-bleed));
+  margin-block:-12px 0;
+}
+/* Give transparent screen corners and soft shadows room to render.
+   Scope to mobile strips; web screenshot cropping remains untouched. */
+.case-page .mobile-showcase .showcase-preview{
+  overflow:visible;
+  filter:drop-shadow(0 2px 3px #191b2210) drop-shadow(0 8px 10px #191b2210);
+}
+.case-page .mobile-showcase .a2-screen img{
+  filter:drop-shadow(0 2px 3px #191b2210) drop-shadow(0 8px 10px #191b2210);
+}
 .case-page .mobile-showcase > :is(.showcase-item,.a2-screen){
   display:block;
   flex:0 0 var(--screen-width);
