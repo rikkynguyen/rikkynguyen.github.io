@@ -137,3 +137,45 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .bankon-thumb{position:relative;display:block;width:100%;min-width:0;height:48px;overflow:hidden;background:#132d34}
 .archive-row .bankon-thumb img{position:absolute;display:block;width:260px;max-width:none;height:auto;left:50%;top:-2px;transform:translateX(-50%);background:none}
 @media(max-width:760px){.bankon-thumb{height:40px}.archive-row .bankon-thumb img{width:220px}}
+
+/* Alert 2 Me — featured case study, using the original interface artwork. */
+.project-featured{grid-column:1/-1}
+.project-featured .a2-project-media{display:block;aspect-ratio:auto;padding:0;background:#f4dfd9}
+.a2-cover{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:clamp(280px,39vw,470px);padding:clamp(24px,5vw,70px);background:#f4dfd9;color:#191b22;margin:28px 0}
+.a2-project-media .a2-cover{margin:0;min-height:clamp(300px,38vw,460px);padding-top:50px}
+.a2-cover:before{content:"";position:absolute;z-index:-1;top:-34%;left:53%;width:75%;aspect-ratio:1;transform:rotate(-36deg);border-radius:20%;background:linear-gradient(135deg,#ed155b,#df8838)}
+.a2-cover-copy{position:relative;z-index:1;min-width:0}
+.a2-cover-copy .mono{color:#8a2940}
+.a2-cover-copy strong{display:block;font:800 clamp(38px,6vw,82px)/.98 var(--display-font);letter-spacing:-.055em;margin:12px 0}
+.a2-cover-copy strong span{color:#ed155b}
+.a2-cover-copy p{font-size:clamp(14px,1.6vw,18px);font-weight:500;margin:0;line-height:1.5}
+.a2-cover-phones{position:relative;min-height:clamp(245px,32vw,390px)}
+.a2-cover .a2-cover-phones img{position:absolute;display:block;width:47%;height:auto;max-height:none;padding:0;object-fit:contain;filter:drop-shadow(0 8px 15px #191b222a)}
+.a2-cover .a2-cover-phones .a2-phone-back{left:6%;top:0;z-index:1}
+.a2-cover .a2-cover-phones .a2-phone-front{left:43%;top:10%;z-index:2}
+.a2-cover img[hidden],.a2-case [hidden]{display:none!important}
+.a2-case .a2-process-section,.a2-case .a2-flow-section,.a2-case .a2-solutions{row-gap:24px}
+.a2-process,.a2-flow-original,.a2-flow-summary,.a2-solution{grid-column:1/-1;min-width:0}
+.a2-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.a2-process article{border-top:2px solid var(--blue);padding:16px 4px 0}
+.a2-process article .mono,.a2-solution-copy>.mono,.a2-screen-caption .mono{color:var(--label-ink)}
+.a2-process article h3{font-size:clamp(18px,2vw,24px);margin:12px 0 8px}
+.a2-case .a2-process article p{font-size:14px}
+.a2-flow-original img{display:block;width:100%;height:auto}
+.a2-flow-original .textlink{margin-top:12px}
+.a2-flow-summary{padding:18px 0;border-block:1px solid var(--line)}
+.a2-flow-summary>span{color:var(--label-ink)}
+.a2-flow-summary ol{display:flex;flex-wrap:wrap;gap:8px 30px;margin:10px 0 0;padding-left:20px}
+.a2-flow-summary li{font-size:14px;font-weight:600}
+.a2-solution{padding-top:24px;border-top:1px solid var(--line);margin:4px 0 20px}
+.a2-solution-copy{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;margin-bottom:24px}
+.a2-solution-copy h3{font-size:clamp(24px,3vw,36px);margin:0 0 10px;line-height:1.1}
+.a2-screens{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3vw,28px)}
+.a2-screen{display:block;width:min(28%,230px);min-width:0}
+.a2-screens-four .a2-screen{width:min(22%,210px)}
+.a2-screen img{display:block;width:100%;height:auto;background:transparent;filter:drop-shadow(0 7px 14px #191b2212)}
+.a2-screen-caption{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding-top:12px;line-height:1.4}
+.a2-screen-caption .arrow-icon{margin-left:auto;color:var(--blue);flex:none}
+.a2-screens:not(:has(.a2-screen:not([hidden]))){display:none}
+@media(max-width:800px){.a2-process{grid-template-columns:repeat(2,minmax(0,1fr))}.a2-cover{padding:30px;min-height:320px}.a2-cover-copy strong{font-size:clamp(36px,7vw,60px)}}
+@media(max-width:520px){.a2-cover{grid-template-columns:1fr;padding:24px;gap:18px}.a2-project-media .a2-cover{padding:48px 24px 24px}.a2-cover:before{left:30%;top:34%;width:100%}.a2-cover-phones{min-height:290px}.a2-cover-phones:not(:has(img:not([hidden]))){display:none}.a2-cover .a2-cover-phones img{width:42%}.a2-cover .a2-cover-phones .a2-phone-back{left:13%}.a2-cover .a2-cover-phones .a2-phone-front{left:46%}.a2-solution-copy{grid-template-columns:1fr;gap:8px}.a2-screen,.a2-screens-four .a2-screen{width:min(100%,260px)}}
