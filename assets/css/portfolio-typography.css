@@ -292,6 +292,17 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 }
 .case-page .mobile-showcase .showcase-preview{overflow:visible}
 
+/* Match the original rounded phone silhouettes in Pixmap and Let Eat.
+   Scale the radius with the rendered phone width, not the source resolution. */
+.case-page .mobile-showcase{
+  --portfolio-mobile-radius:clamp(18px,calc(var(--screen-width) * .105),28px);
+}
+.case-page .case-showcase .case-gallery.mobile-showcase .showcase-preview,
+.case-page .case-showcase .case-gallery.mobile-showcase .showcase-preview img,
+.case-page .a2-solutions .mobile-showcase .a2-screen img{
+  border-radius:var(--portfolio-mobile-radius);
+}
+
 /* Alert 2 Me: shared responsive cover on the homepage and case study.
    The accent is a contained, rotated rounded square, not an oversized cropped shape. */
 .project.project-featured .project-media.a2-project-media{
