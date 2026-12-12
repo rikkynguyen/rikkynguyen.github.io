@@ -82,32 +82,30 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
 }
 
-/* Hero depth — use a shared origin for both pieces of the R.
-   Align the right-hand inner notch with the portrait's upper arm. */
-.hero-visual{padding-top:24%}
+/* Hero depth — larger R with a controlled left margin. The rear mark and
+   front slash are projected from the same original 54:80 SVG coordinates.
+   Keep the upper slash junction near its previous height at 47.17% of frame. */
+.hero-visual{padding-top:25%}
 .hero-visual .visual{
-  --hero-mark-width:87.5390625%;
-  --hero-mark-center:58%;
-  --hero-mark-left:calc(var(--hero-mark-center) - var(--hero-mark-width) / 2);
+  --hero-mark-width:98.085938%;
+  --hero-mark-height:186%;
+  --hero-mark-left:2.2%;
+  --hero-mark-top:-30.333256%;
+  --hero-mark-bottom-clip:29.928357%;
+  --glass-shape:polygon(27.894529% 100%, 82.929086% 47.166667%, 99.074939% 62.666744%, 60.186156% 100%);
 }
 .hero-visual .visual .bigmark{
-  width:var(--hero-mark-width);height:166%;top:-22%;
-  left:var(--hero-mark-left);right:auto;margin:0;
+  width:var(--hero-mark-width);height:var(--hero-mark-height);
+  top:var(--hero-mark-top);left:var(--hero-mark-left);right:auto;margin:0;
   color:var(--blue);opacity:1;pointer-events:none;
 }
 .hero-visual .visual .bigmark-back{
-  z-index:1;clip-path:inset(0 0 26.506024% 0);
+  z-index:1;clip-path:inset(0 0 var(--hero-mark-bottom-clip) 0);
 }
 .hero-visual .visual .portrait{z-index:2}
-/* Same slash geometry as the rear mark. Mask the glass to the original
-   portrait alpha so the exposed blue mark is never tinted or blurred twice.
-   The source portrait is 579 x 897; its rendered height is 116% of the frame. */
+/* The projected slash is clipped at the frame bottom, then masked to the
+   portrait alpha. Exposed portions of the R retain the original blue. */
 .hero-visual .visual .hero-glass{
-  --glass-shape:polygon(
-    calc(var(--hero-mark-center) - var(--hero-mark-width) * .30564) 100%,
-    calc(var(--hero-mark-center) + var(--hero-mark-width) * .323044) 47.1667%,
-    calc(var(--hero-mark-center) + var(--hero-mark-width) * .487654) 61%,
-    calc(var(--hero-mark-center) + var(--hero-mark-width) * .02357) 100%);
   position:absolute;inset:0;z-index:3;pointer-events:none;
   -webkit-clip-path:var(--glass-shape);
   clip-path:var(--glass-shape);
@@ -120,14 +118,21 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   -webkit-mask-repeat:no-repeat;
   mask-repeat:no-repeat;
   mask-mode:alpha;
-  background:rgba(36,71,245,.76);
-  -webkit-backdrop-filter:blur(7px);
-  backdrop-filter:blur(7px);
+  background:rgba(36,71,245,.72);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
 }
 .hero-visual .visual .tag,.hero-visual .visual .index{z-index:4}
 @media(max-width:760px){
-  .hero-visual{padding-top:22%}
-  .hero-visual .visual{--hero-mark-width:80.0357143%;--hero-mark-center:60.5%}
+  .hero-visual{padding-top:26%}
+  .hero-visual .visual{
+    --hero-mark-width:94.5%;
+    --hero-mark-height:196%;
+    --hero-mark-left:5.1%;
+    --hero-mark-top:-34.499918%;
+    --hero-mark-bottom-clip:31.377593%;
+    --glass-shape:polygon(32.560391% 100%, 82.8777% 47.166667%, 98.433275% 63.500082%, 63.67147% 100%);
+  }
 }
 
 /* Original work — let the archived screens sit directly on the page.
