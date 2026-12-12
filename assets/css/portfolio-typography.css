@@ -281,3 +281,32 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 /* Showcase imagery is static; only the horizontal strip is interactive. */
 .case-page :is(.showcase-item,.a2-screen,.a2-flow-original){cursor:default}
 .case-page .case-links > .primary:only-child{margin-inline-start:auto}
+
+/* Portfolio imagery: one visual corner radius across every project.
+   Leave the cutout portrait and logo artwork untouched. */
+:root{--portfolio-image-radius:12px}
+.project-media,
+.case-page .case-hero,
+.case-page .a2-cover,
+.case-page .bankon-art,
+.archive-row .bankon-thumb{
+  border-radius:var(--portfolio-image-radius);
+}
+.project-media,
+.case-page .case-hero,
+.case-page .bankon-art{
+  overflow:hidden;
+}
+body :is(.project-media,.archive-row,.case-page) img[src^="/assets/images/works/"],
+body .case-page .showcase-preview img[src^="/assets/images/works/"],
+body .project-media .cms-cover-devices img,
+body .case-page .cms-hero img{
+  border-radius:var(--portfolio-image-radius);
+}
+.case-page .case-showcase .showcase-preview{
+  border-radius:var(--portfolio-image-radius);
+}
+/* Keep mobile drop shadows outside the rounded image itself. */
+.case-page .mobile-showcase .showcase-preview{
+  overflow:visible;
+}
