@@ -93,7 +93,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   --hero-mark-left:12.6%;
   --hero-mark-top:-33.713333%;
   --hero-mark-bottom-clip:16.65143%;
-  --hero-portrait-mask-x:29.519516%;
+  --hero-portrait-mask-x:45.181063%;
   --glass-shape:polygon(40.426371% 100%, 96.155503% 46.5%, 82.22956% 33.131044%, 12.6% 99.975622%, 12.6% 100%);
 }
 .hero-visual .visual .bigmark{
@@ -104,7 +104,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .hero-visual .visual .bigmark-back{
   z-index:1;clip-path:inset(0 0 var(--hero-mark-bottom-clip) 0);
 }
-.hero-visual .visual .portrait{z-index:2;transform:translateX(-8.5%)}
+.hero-visual .visual .portrait{z-index:2;transform:translateX(-2%)}
 /* The projected slash is clipped at the frame bottom, then masked to the
    portrait alpha. Exposed portions of the R retain the original blue. */
 .hero-visual .visual .hero-glass{
@@ -125,6 +125,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   backdrop-filter:blur(4px);
 }
 .hero-visual .visual .tag,.hero-visual .visual .index{z-index:4}
+.hero-visual .visual .index{background:#292b30;color:#fff}
 @media(max-width:760px){
   .hero-visual{padding-top:30%}
   .hero-visual .visual{
@@ -133,7 +134,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
     --hero-mark-left:12.6%;
     --hero-mark-top:-40.611111%;
     --hero-mark-bottom-clip:19.292092%;
-    --hero-portrait-mask-x:31.727095%;
+    --hero-portrait-mask-x:45.700493%;
     --glass-shape:polygon(44.610562% 100%, 95.562911% 46.5%, 81.735733% 31.981409%, 16.956317% 100%);
   }
 }
