@@ -82,18 +82,19 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
 }
 
-/* Hero depth — enlarge the original mark by 4% (4.5% on mobile),
-   keeping the left edge and upper slash junction height fixed.
-   Project both layers from the same SVG; leave the portrait mask unchanged. */
-.hero-visual{padding-top:16%}
+/* Hero depth — match the user's reference: R spans about 85% of the
+   frame, with its right tip at mid-frame and a restrained lower crop.
+   Project the front slash from the same SVG and align its mask to the
+   portrait's translated alpha silhouette. */
+.hero-visual{padding-top:28%}
 .hero-visual .visual{
-  --hero-mark-width:75.684375%;
-  --hero-mark-height:143.52%;
-  --hero-mark-left:15.3%;
-  --hero-mark-top:-18.799998%;
-  --hero-mark-bottom-clip:17.224082%;
-  --hero-portrait-mask-x:40.362125%;
-  --glass-shape:polygon(41.049986% 100%, 90.049953% 52.960002%, 77.591604% 40.999942%, 16.133396% 100%);
+  --hero-mark-width:84.6%;
+  --hero-mark-height:160.426667%;
+  --hero-mark-left:12.6%;
+  --hero-mark-top:-33.713333%;
+  --hero-mark-bottom-clip:16.65143%;
+  --hero-portrait-mask-x:29.519516%;
+  --glass-shape:polygon(40.426371% 100%, 96.155503% 46.5%, 82.22956% 33.131044%, 12.6% 99.975622%, 12.6% 100%);
 }
 .hero-visual .visual .bigmark{
   width:var(--hero-mark-width);height:var(--hero-mark-height);
@@ -103,7 +104,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .hero-visual .visual .bigmark-back{
   z-index:1;clip-path:inset(0 0 var(--hero-mark-bottom-clip) 0);
 }
-.hero-visual .visual .portrait{z-index:2;transform:translateX(-4%)}
+.hero-visual .visual .portrait{z-index:2;transform:translateX(-8.5%)}
 /* The projected slash is clipped at the frame bottom, then masked to the
    portrait alpha. Exposed portions of the R retain the original blue. */
 .hero-visual .visual .hero-glass{
@@ -119,21 +120,21 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   -webkit-mask-repeat:no-repeat;
   mask-repeat:no-repeat;
   mask-mode:alpha;
-  background:rgba(36,71,245,.72);
-  -webkit-backdrop-filter:blur(6px);
-  backdrop-filter:blur(6px);
+  background:rgba(36,71,245,.80);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
 }
 .hero-visual .visual .tag,.hero-visual .visual .index{z-index:4}
 @media(max-width:760px){
-  .hero-visual{padding-top:15%}
+  .hero-visual{padding-top:30%}
   .hero-visual .visual{
-    --hero-mark-width:70.5375%;
-    --hero-mark-height:146.3%;
-    --hero-mark-left:16.2%;
-    --hero-mark-top:-20.124997%;
-    --hero-mark-bottom-clip:17.891321%;
-    --hero-portrait-mask-x:41.400986%;
-    --glass-shape:polygon(41.128558% 100%, 85.866623% 53.025003%, 74.255498% 40.833275%, 17.906405% 100%);
+    --hero-mark-width:84%;
+    --hero-mark-height:174.222222%;
+    --hero-mark-left:12.6%;
+    --hero-mark-top:-40.611111%;
+    --hero-mark-bottom-clip:19.292092%;
+    --hero-portrait-mask-x:31.727095%;
+    --glass-shape:polygon(44.610562% 100%, 95.562911% 46.5%, 81.735733% 31.981409%, 16.956317% 100%);
   }
 }
 
