@@ -282,31 +282,85 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .case-page :is(.showcase-item,.a2-screen,.a2-flow-original){cursor:default}
 .case-page .case-links > .primary:only-child{margin-inline-start:auto}
 
-/* Portfolio imagery: one visual corner radius across every project.
-   Leave the cutout portrait and logo artwork untouched. */
+/* Only UI screen showcases receive the common corner radius.
+   Cover panels, archive thumbnails, branding boards and the portrait stay square. */
 :root{--portfolio-image-radius:12px}
-.project-media,
-.case-page .case-hero,
-.case-page .a2-cover,
-.case-page .bankon-art,
-.archive-row .bankon-thumb{
+.case-page .case-showcase .case-gallery:not(.ev-brand-grid) .showcase-preview,
+.case-page .case-showcase .case-gallery:not(.ev-brand-grid) .showcase-preview img,
+.case-page .a2-solutions .a2-screen img{
   border-radius:var(--portfolio-image-radius);
 }
-.project-media,
-.case-page .case-hero,
-.case-page .bankon-art{
-  overflow:hidden;
+.case-page .mobile-showcase .showcase-preview{overflow:visible}
+
+/* Alert 2 Me: shared responsive cover on the homepage and case study.
+   The accent is a contained, rotated rounded square, not an oversized cropped shape. */
+.project.project-featured .project-media.a2-project-media{
+  display:block;
+  width:100%;
+  aspect-ratio:auto;
+  padding:0;
+  background:#f7e4de;
+  border-radius:0;
 }
-body :is(.project-media,.archive-row,.case-page) img[src^="/assets/images/works/"],
-body .case-page .showcase-preview img[src^="/assets/images/works/"],
-body .project-media .cms-cover-devices img,
-body .case-page .cms-hero img{
+.a2-cover,
+.a2-project-media .a2-cover{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  min-height:0;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(16px,3vw,40px);
+  padding:clamp(28px,3.5vw,48px) clamp(24px,8vw,128px);
+  background:#f7e4de;
+  border-radius:0;
+}
+.a2-project-media .a2-cover{margin:0;padding-top:clamp(48px,4vw,56px)}
+.a2-cover::before{content:none}
+.a2-cover-copy{align-self:center}
+.a2-cover-copy strong{font-size:clamp(36px,5.6vw,82px)}
+.a2-cover-phones{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  max-width:490px;
+  aspect-ratio:1.1;
+  min-height:0;
+  justify-self:center;
+}
+.a2-cover-phones::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:50%;
+  left:50%;
+  width:65%;
+  aspect-ratio:1;
+  border-radius:19%;
+  transform:translate(-50%,-50%) rotate(24deg);
+  background:linear-gradient(135deg,#f52169 0%,#ed324a 49%,#ff812c 100%);
+  pointer-events:none;
+}
+.a2-cover .a2-cover-phones img{
+  position:absolute;
+  display:block;
+  width:36.5%;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  padding:0;
   border-radius:var(--portfolio-image-radius);
+  object-fit:contain;
+  filter:drop-shadow(0 8px 14px #191b2233);
 }
-.case-page .case-showcase .showcase-preview{
-  border-radius:var(--portfolio-image-radius);
-}
-/* Keep mobile drop shadows outside the rounded image itself. */
-.case-page .mobile-showcase .showcase-preview{
-  overflow:visible;
+.a2-cover .a2-cover-phones .a2-phone-back{left:20%;top:2%;z-index:1}
+.a2-cover .a2-cover-phones .a2-phone-front{left:49%;top:10%;z-index:2}
+@media(max-width:700px){
+  .a2-cover,.a2-project-media .a2-cover{
+    grid-template-columns:minmax(0,1fr);
+    gap:22px;
+    padding:28px clamp(20px,6vw,36px);
+  }
+  .a2-project-media .a2-cover{padding-top:52px}
+  .a2-cover-copy strong{font-size:clamp(36px,9vw,60px)}
+  .a2-cover-phones{max-width:420px}
 }
