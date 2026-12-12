@@ -82,17 +82,16 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
 }
 
-/* Hero depth — larger R with a controlled left margin. The rear mark and
-   front slash are projected from the same original 54:80 SVG coordinates.
-   Keep the upper slash junction near its previous height at 47.17% of frame. */
-.hero-visual{padding-top:25%}
+/* Hero depth — compact R with only the last 9.23% of its height cropped.
+   The foreground slash is projected from the same original SVG coordinates. */
+.hero-visual{padding-top:16%}
 .hero-visual .visual{
-  --hero-mark-width:98.085938%;
-  --hero-mark-height:186%;
-  --hero-mark-left:2.2%;
-  --hero-mark-top:-30.333256%;
-  --hero-mark-bottom-clip:29.928357%;
-  --glass-shape:polygon(27.894529% 100%, 82.929086% 47.166667%, 99.074939% 62.666744%, 60.186156% 100%);
+  --hero-mark-width:68.554688%;
+  --hero-mark-height:130%;
+  --hero-mark-left:15%;
+  --hero-mark-top:-18%;
+  --hero-mark-bottom-clip:9.230769%;
+  --glass-shape:polygon(27.499992% 100%, 82.708291% 47%, 71.423555% 36.166612%, 15% 90.333388%, 15% 100%);
 }
 .hero-visual .visual .bigmark{
   width:var(--hero-mark-width);height:var(--hero-mark-height);
@@ -124,14 +123,14 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 }
 .hero-visual .visual .tag,.hero-visual .visual .index{z-index:4}
 @media(max-width:760px){
-  .hero-visual{padding-top:26%}
+  .hero-visual{padding-top:15%}
   .hero-visual .visual{
-    --hero-mark-width:94.5%;
-    --hero-mark-height:196%;
-    --hero-mark-left:5.1%;
-    --hero-mark-top:-34.499918%;
-    --hero-mark-bottom-clip:31.377593%;
-    --glass-shape:polygon(32.560391% 100%, 82.8777% 47.166667%, 98.433275% 63.500082%, 63.67147% 100%);
+    --hero-mark-width:62.678571%;
+    --hero-mark-height:130%;
+    --hero-mark-left:18%;
+    --hero-mark-top:-18%;
+    --hero-mark-bottom-clip:9.230769%;
+    --glass-shape:polygon(29.428564% 100%, 79.904723% 47%, 69.58725% 36.166612%, 18% 90.333388%, 18% 100%);
   }
 }
 
