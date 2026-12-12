@@ -82,19 +82,25 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
 }
 
-/* Hero depth — enlarge the aligned R layers and crop their lower tail
-   at the frame edge, independently of the portrait's out-of-frame head. */
+/* Hero depth — share the original 54:80 coordinate system between
+   the SVG back and the HTML glass foreground. Center both horizontally. */
 .hero-visual{padding-top:24%}
 .hero-visual .visual .bigmark{
-  width:100%;height:166%;top:-22%;right:8%;
-  color:var(--blue);opacity:1;pointer-events:none;
-  /* 122 / 166 = 73.49%: the frame bottom in the enlarged SVG.
-     The left inset keeps the oversized mark inside the frame horizontally. */
-  clip-path:inset(0 0 26.506% 8%);
+  width:auto;height:166%;aspect-ratio:54/80;top:-22%;left:50%;right:auto;
+  transform:translateX(-50%);color:var(--blue);opacity:1;pointer-events:none;
 }
-.hero-visual .visual .bigmark-back{z-index:1}
+.hero-visual .visual .bigmark-back{
+  z-index:1;clip-path:inset(0 0 26.506% 0);
+}
 .hero-visual .visual .portrait{z-index:2}
-.hero-visual .visual .bigmark-front{z-index:3;opacity:.78}
+.hero-visual .visual .bigmark-front{
+  z-index:3;
+  /* Original foreground path, intersected with the frame bottom at y=73.494%. */
+  clip-path:polygon(19.436% 73.494%,82.3044% 41.6666%,98.7654% 50%,52.357% 73.494%);
+  background:rgba(36,71,245,.62);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+}
 .hero-visual .visual .tag,.hero-visual .visual .index{z-index:4}
 @media(max-width:760px){
   .hero-visual{padding-top:22%}
