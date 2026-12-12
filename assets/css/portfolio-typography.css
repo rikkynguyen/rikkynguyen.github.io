@@ -82,16 +82,18 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
 }
 
-/* Hero depth — compact R with only the last 9.23% of its height cropped.
-   The foreground slash is projected from the same original SVG coordinates. */
+/* Hero depth — a modestly larger mark, shifted portrait and matched mask
+   leave the right-hand point exposed beside the upper arm. Keep the crop
+   limited to the lower tail; project both layers from the same SVG. */
 .hero-visual{padding-top:16%}
 .hero-visual .visual{
-  --hero-mark-width:68.554688%;
-  --hero-mark-height:130%;
-  --hero-mark-left:15%;
-  --hero-mark-top:-18%;
-  --hero-mark-bottom-clip:9.230769%;
-  --glass-shape:polygon(27.499992% 100%, 82.708291% 47%, 71.423555% 36.166612%, 15% 90.333388%, 15% 100%);
+  --hero-mark-width:72.773438%;
+  --hero-mark-height:138%;
+  --hero-mark-left:15.3%;
+  --hero-mark-top:-16.5%;
+  --hero-mark-bottom-clip:15.57971%;
+  --hero-portrait-mask-x:40.362125%;
+  --glass-shape:polygon(37.695819% 100%, 87.174955% 52.5%, 75.195773% 40.999942%, 15.3% 98.500057%, 15.3% 100%);
 }
 .hero-visual .visual .bigmark{
   width:var(--hero-mark-width);height:var(--hero-mark-height);
@@ -101,7 +103,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .hero-visual .visual .bigmark-back{
   z-index:1;clip-path:inset(0 0 var(--hero-mark-bottom-clip) 0);
 }
-.hero-visual .visual .portrait{z-index:2}
+.hero-visual .visual .portrait{z-index:2;transform:translateX(-4%)}
 /* The projected slash is clipped at the frame bottom, then masked to the
    portrait alpha. Exposed portions of the R retain the original blue. */
 .hero-visual .visual .hero-glass{
@@ -112,8 +114,8 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   mask-image:url("/assets/images/rikky.png");
   -webkit-mask-size:auto 116%;
   mask-size:auto 116%;
-  -webkit-mask-position:center bottom;
-  mask-position:center bottom;
+  -webkit-mask-position:var(--hero-portrait-mask-x) bottom;
+  mask-position:var(--hero-portrait-mask-x) bottom;
   -webkit-mask-repeat:no-repeat;
   mask-repeat:no-repeat;
   mask-mode:alpha;
@@ -125,12 +127,13 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 @media(max-width:760px){
   .hero-visual{padding-top:15%}
   .hero-visual .visual{
-    --hero-mark-width:62.678571%;
-    --hero-mark-height:130%;
-    --hero-mark-left:18%;
-    --hero-mark-top:-18%;
-    --hero-mark-bottom-clip:9.230769%;
-    --glass-shape:polygon(29.428564% 100%, 79.904723% 47%, 69.58725% 36.166612%, 18% 90.333388%, 18% 100%);
+    --hero-mark-width:67.5%;
+    --hero-mark-height:140%;
+    --hero-mark-left:16.2%;
+    --hero-mark-top:-17.5%;
+    --hero-mark-bottom-clip:16.071429%;
+    --hero-portrait-mask-x:41.400986%;
+    --glass-shape:polygon(37.628558% 100%, 82.866625% 52.5%, 71.7555% 40.833275%, 16.2% 99.166725%, 16.2% 100%);
   }
 }
 
