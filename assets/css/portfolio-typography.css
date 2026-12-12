@@ -82,41 +82,52 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   :is(.primary,.menu-toggle,.dialog-header button):active{transform:none!important}
 }
 
-/* Hero depth — explicit widths avoid SVG/HTML intrinsic sizing differences
-   on mobile Safari. Frame ratios are 1.28 desktop and 1.4 mobile. */
+/* Hero depth — use a shared origin for both pieces of the R.
+   Align the right-hand inner notch with the portrait's upper arm. */
 .hero-visual{padding-top:24%}
 .hero-visual .visual{
   --hero-mark-width:87.5390625%;
+  --hero-mark-center:58%;
+  --hero-mark-left:calc(var(--hero-mark-center) - var(--hero-mark-width) / 2);
 }
 .hero-visual .visual .bigmark{
   width:var(--hero-mark-width);height:166%;top:-22%;
-  left:0;right:0;margin-inline:auto;
+  left:var(--hero-mark-left);right:auto;margin:0;
   color:var(--blue);opacity:1;pointer-events:none;
 }
 .hero-visual .visual .bigmark-back{
   z-index:1;clip-path:inset(0 0 26.506024% 0);
 }
 .hero-visual .visual .portrait{z-index:2}
-/* Clip the foreground to the original slash and frame bottom. The polygon
-   uses frame-relative coordinates so its edges align with the centered SVG.
-   A translucent tint remains visible even without backdrop-filter support. */
+/* Same slash geometry as the rear mark. Mask the glass to the original
+   portrait alpha so the exposed blue mark is never tinted or blurred twice.
+   The source portrait is 579 x 897; its rendered height is 116% of the frame. */
 .hero-visual .visual .hero-glass{
   --glass-shape:polygon(
-    calc(50% - var(--hero-mark-width) * .30564) 100%,
-    calc(50% + var(--hero-mark-width) * .323044) 47.1667%,
-    calc(50% + var(--hero-mark-width) * .487654) 61%,
-    calc(50% + var(--hero-mark-width) * .02357) 100%);
+    calc(var(--hero-mark-center) - var(--hero-mark-width) * .30564) 100%,
+    calc(var(--hero-mark-center) + var(--hero-mark-width) * .323044) 47.1667%,
+    calc(var(--hero-mark-center) + var(--hero-mark-width) * .487654) 61%,
+    calc(var(--hero-mark-center) + var(--hero-mark-width) * .02357) 100%);
   position:absolute;inset:0;z-index:3;pointer-events:none;
   -webkit-clip-path:var(--glass-shape);
   clip-path:var(--glass-shape);
-  background:rgba(36,71,245,.62);
+  -webkit-mask-image:url("/assets/images/rikky.png");
+  mask-image:url("/assets/images/rikky.png");
+  -webkit-mask-size:auto 116%;
+  mask-size:auto 116%;
+  -webkit-mask-position:center bottom;
+  mask-position:center bottom;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  mask-mode:alpha;
+  background:rgba(36,71,245,.76);
   -webkit-backdrop-filter:blur(7px);
   backdrop-filter:blur(7px);
 }
 .hero-visual .visual .tag,.hero-visual .visual .index{z-index:4}
 @media(max-width:760px){
   .hero-visual{padding-top:22%}
-  .hero-visual .visual{--hero-mark-width:80.0357143%}
+  .hero-visual .visual{--hero-mark-width:80.0357143%;--hero-mark-center:60.5%}
 }
 
 /* Original work — let the archived screens sit directly on the page.
