@@ -381,7 +381,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .header .brand{font-size:17px;line-height:1.2}
 .header .brand > span{display:block;font-size:inherit;line-height:inherit}
 .header .menu-toggle .menu-icon{
-  display:block;width:24px;height:24px;flex:none;
+  display:block;width:20px;height:20px;flex:none;stroke-width:1.6;
   transform:rotate(0deg);transform-origin:center;
   transition:transform 280ms cubic-bezier(.22,.68,.18,1);
 }
