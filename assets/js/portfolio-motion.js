@@ -30,21 +30,38 @@
   }
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const targets = document.querySelectorAll('.section-rule, .section-head, .career-panel .job, .contact h2, .case-page .case-section h2');
+  const lead = 72;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('motion-reveal');
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+  }, { rootMargin: '0px 0px ' + lead + 'px 0px', threshold: 0 });
   let jobIndex = 0;
+  const armed = [];
   targets.forEach(target => {
-    if (target.matches('.career-panel .job')) {
-      target.style.setProperty('--reveal-delay', (jobIndex++ % 3) * 60 + 'ms');
-    } else if (target.matches('.section-head')) {
-      target.style.setProperty('--reveal-delay', '50ms');
-    }
-    // Never hide initial content, or animate content that is already visible.
-    if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
+    const delay = target.matches('.career-panel .job') ? (jobIndex++ % 3) * 60 : target.matches('.section-head') ? 40 : 0;
+    // Leave content near the initial viewport, or already visible, untouched.
+    if (target.getBoundingClientRect().top <= window.innerHeight + lead + 48) return;
+    target.style.setProperty('--reveal-delay', delay + 'ms');
+    target.classList.add('motion-armed');
+    armed.push(target);
+  });
+  // Commit the initial style before observation so Safari transitions from
+  // the prepared state, not from content which has already painted.
+  if (armed.length) {
+    void document.documentElement.offsetHeight;
+    armed.forEach(target => observer.observe(target));
+  }
+  // Restore hidden elements before browser history restores a scroll position.
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    armed.forEach(target => {
+      if (target.getBoundingClientRect().top < window.innerHeight + lead) {
+        target.classList.remove('motion-armed');
+        observer.unobserve(target);
+      }
+    });
   });
 })();

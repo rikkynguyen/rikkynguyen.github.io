@@ -405,6 +405,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   --motion-ease:cubic-bezier(.22,.68,.18,1);
 }
 .header .menu-toggle .menu-icon{transition-duration:var(--motion-icon)}
+.header .nav .menu-list{display:contents}
 .header .nav .menu-number,.header .nav .menu-item-arrow{display:none}
 .header .nav .menu-contact-arrow{display:inline-block}
 .hero h1 .hero-line-first{color:inherit}
@@ -418,37 +419,41 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   .header .menu-label{min-width:42px;text-align:center}
   .header .nav{
     position:absolute;top:100%;left:0;right:0;z-index:5;
-    display:flex;flex-direction:column;align-items:stretch;gap:0;
-    padding:8px 0 12px;background:var(--paper);border-bottom:1px solid var(--line);
-    max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);
-    overflow:auto;overscroll-behavior-y:contain;
-    visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);
-    transition:clip-path var(--motion-menu) var(--motion-ease),visibility 0s linear var(--motion-menu);
+    display:block;padding:0;border:0;background:var(--paper);
+    height:0;overflow:hidden;visibility:hidden;pointer-events:none;
+    transition:height var(--motion-menu) var(--motion-ease),visibility 0s linear var(--motion-menu);
   }
   .header .nav.open{
-    visibility:visible;pointer-events:auto;clip-path:inset(0);
-    transition:clip-path var(--motion-menu) var(--motion-ease),visibility 0s;
+    height:min(351px,calc(100vh - 100px));
+    height:min(351px,calc(100dvh - 100px));
+    visibility:visible;pointer-events:auto;
+    transition:height var(--motion-menu) var(--motion-ease),visibility 0s;
   }
-  .header .nav>a,.header .nav>a:last-child{
+  .header .nav .menu-list{
+    display:flex;flex-direction:column;align-items:stretch;gap:0;
+    height:100%;padding:8px 0 12px;border-bottom:1px solid var(--line);
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;
+  }
+  .header .nav .menu-list>a,.header .nav .menu-list>a:last-child{
     display:flex;align-items:center;justify-content:flex-start;gap:14px;
-    min-height:66px;padding:12px 6px;border:0;border-bottom:1px solid var(--line);
+    flex:0 0 auto;min-height:66px;padding:12px 6px;border:0;border-bottom:1px solid var(--line);
     font:700 clamp(26px,5vw,30px)/1.15 var(--display-font);letter-spacing:-.035em;
     color:var(--ink);opacity:0;transform:translateY(-6px);
     transition:opacity 180ms ease,transform var(--motion-hover) var(--motion-ease),color var(--motion-hover) ease,background-color var(--motion-tap) ease;
   }
-  .header .nav>a:last-child{border-bottom:0}
-  .header .nav>a:last-child::before{display:none}
-  .header .nav.open>a{opacity:1;transform:none;transition-delay:var(--menu-delay,0ms),var(--menu-delay,0ms),0ms,0ms}
-  .header .nav>a:nth-child(1){--menu-delay:30ms}
-  .header .nav>a:nth-child(2){--menu-delay:70ms}
-  .header .nav>a:nth-child(3){--menu-delay:110ms}
-  .header .nav>a:nth-child(4){--menu-delay:150ms}
-  .header .nav>a:nth-child(5){--menu-delay:190ms}
+  .header .nav .menu-list>a:last-child{border-bottom:0}
+  .header .nav .menu-list>a:last-child::before{display:none}
+  .header .nav.open .menu-list>a{opacity:1;transform:none;transition-delay:var(--menu-delay,0ms),var(--menu-delay,0ms),0ms,0ms}
+  .header .nav .menu-list>a:nth-child(1){--menu-delay:30ms}
+  .header .nav .menu-list>a:nth-child(2){--menu-delay:70ms}
+  .header .nav .menu-list>a:nth-child(3){--menu-delay:110ms}
+  .header .nav .menu-list>a:nth-child(4){--menu-delay:150ms}
+  .header .nav .menu-list>a:nth-child(5){--menu-delay:190ms}
   .header .nav .menu-number{display:block;flex:none;width:22px;color:var(--muted);font:500 11px/1.4 "IBM Plex Mono","Courier New",monospace;letter-spacing:.04em}
   .header .nav .menu-item-label{flex:1;min-width:0}
   .header .nav .menu-item-arrow{display:block;width:22px;height:22px;color:var(--blue)}
-  .header .nav>a:is(:active,:focus-visible){color:var(--blue);background:#2447f509}
-  .header .nav>a:focus-visible{outline-offset:-3px}
+  .header .nav .menu-list>a:is(:active,:focus-visible){color:var(--blue);background:#2447f509}
+  .header .nav .menu-list>a:focus-visible{outline-offset:-3px}
 }
 @media(max-width:340px){
   .header{gap:8px}
@@ -470,25 +475,33 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   from{opacity:.35;transform:translateY(var(--motion-distance,8px))}
   to{opacity:1;transform:none}
 }
-@keyframes portfolio-rule{
-  from{transform:scaleX(0)}
-  to{transform:scaleX(1)}
-}
-/* The portrait, mask and R move as one composition; their geometry is unchanged. */
+/* Set up scroll transitions while targets are still below the viewport.
+   No visible element is reset to a faded state when the observer fires. */
 @media(prefers-reduced-motion:no-preference){
   .hero h1>span{--motion-distance:12px;animation:portfolio-arrive var(--motion-hero) var(--motion-ease) both}
   .hero h1>span+span{animation-delay:90ms}
   .hero .intro,.hero .actions{animation:portfolio-arrive 500ms var(--motion-ease) both}
   .hero .intro{animation-delay:110ms}
   .hero .actions{animation-delay:160ms}
-  .hero-visual{--motion-distance:8px;animation:portfolio-arrive var(--motion-hero) var(--motion-ease) 100ms both}
-  .motion-reveal:not(.section-rule){animation:portfolio-arrive var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms) both}
-  .career-panel .job.motion-reveal{animation-duration:300ms}
-  .section-rule.motion-reveal{position:relative;border-top-color:transparent}
-  .section-rule.motion-reveal::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform-origin:left center;animation:portfolio-rule var(--motion-reveal) var(--motion-ease) both;pointer-events:none}
+  /* Keep the portrait's SVG, alpha mask and backdrop-filter layers stationary.
+     Animating their ancestor can cause an unnecessary compositing change. */
+  .hero-visual .caption{animation:portfolio-arrive 500ms var(--motion-ease) 100ms both}
+  .motion-armed:not(.section-rule){
+    opacity:1;transform:translateY(0);
+    transition:opacity var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms),transform var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms);
+  }
+  .motion-armed:not(.section-rule):not(.motion-reveal){opacity:0;transform:translateY(8px)}
+  .career-panel .job.motion-armed{transition-duration:300ms}
+  .section-rule.motion-armed{position:relative;border-top-color:transparent}
+  .section-rule.motion-armed::before{
+    content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);
+    transform-origin:left center;transform:scaleX(1);
+    transition:transform var(--motion-reveal) var(--motion-ease);pointer-events:none;
+  }
+  .section-rule.motion-armed:not(.motion-reveal)::before{transform:scaleX(0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .header .nav,.header .nav>a,.header .menu-toggle .menu-icon,.project-meta h3,.archive-row,.archive-row strong{transition:none!important}
-  .hero h1>span,.hero .intro,.hero .actions,.hero-visual,.motion-reveal,.motion-reveal::before{animation:none!important}
+  .header .nav,.header .nav .menu-list>a,.header .menu-toggle .menu-icon,.project-meta h3,.archive-row,.archive-row strong{transition:none!important}
+  .hero h1>span,.hero .intro,.hero .actions,.hero-visual .caption{animation:none!important}
   .archive-row:hover strong{transform:none}
 }
