@@ -375,3 +375,21 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   .a2-cover-copy strong{font-size:clamp(36px,9vw,60px)}
   .a2-cover-phones{max-width:420px}
 }
+
+/* Portfolio header: ~12px capital height against the 36px R mark.
+   Keep the same wordmark sizing across the homepage and case studies. */
+.header .brand{font-size:17px;line-height:1.2}
+.header .brand > span{display:block;font-size:inherit;line-height:inherit}
+.header .menu-toggle .menu-icon{
+  display:block;width:24px;height:24px;flex:none;
+  transform:rotate(0deg);transform-origin:center;
+  transition:transform 280ms cubic-bezier(.22,.68,.18,1);
+}
+.header .menu-toggle[aria-expanded="true"] .menu-icon{transform:rotate(45deg)}
+@media(max-width:520px){
+  .header .menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;white-space:nowrap}
+  .header .menu-label{min-width:42px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .header .menu-toggle .menu-icon{transition:none!important}
+}
