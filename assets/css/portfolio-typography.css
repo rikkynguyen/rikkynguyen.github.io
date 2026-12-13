@@ -505,3 +505,81 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
   .hero h1>span,.hero .intro,.hero .actions,.hero-visual .caption{animation:none!important}
   .archive-row:hover strong{transform:none}
 }
+
+/* Case study covers: intrinsic image ratios, no fixed-height letterboxing.
+   Only standalone cover images are affected; composed covers retain their layout. */
+.case-page .case-hero>img{display:block;width:100%;height:auto;max-width:100%}
+@media(max-width:760px){
+  .case-page .case-hero>img{max-height:none}
+}
+/* C2E: original interface work takes priority over the existing product identity.
+   The logo is a small brand cue, not an authored branding deliverable. */
+.case-page .c2e-hero{
+  display:block;min-height:0;overflow:hidden;
+  padding:clamp(18px,4vw,42px);
+  background:#20243e;color:#fff;
+}
+.c2e-hero-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;margin-bottom:clamp(18px,3vw,30px);
+}
+.c2e-hero-copy{min-width:0}
+.c2e-hero-copy .mono{display:block;color:#a9c8e9;font-size:11px}
+.c2e-hero-copy strong{
+  display:block;margin-top:8px;
+  font:700 clamp(23px,3.2vw,42px)/1.04 var(--display-font);
+  letter-spacing:-.035em;
+}
+.case-page .c2e-hero img.c2e-hero-brand{
+  display:block;flex:none;width:clamp(72px,14vw,138px);height:auto;
+  max-height:none;object-fit:contain;
+}
+.c2e-hero-screens{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:clamp(10px,2vw,20px);align-items:start;
+}
+.case-page .c2e-hero img.c2e-hero-screen{
+  display:block;width:100%;height:auto;max-height:none;
+  object-fit:contain;border-radius:var(--portfolio-image-radius);
+  box-shadow:0 8px 22px #0a102b50;
+}
+@media(max-width:600px){
+  .case-page .c2e-hero{padding:16px}
+  .c2e-hero-top{margin-bottom:16px;gap:8px}
+  .c2e-hero-copy strong{font-size:clamp(21px,5.6vw,30px)}
+  .c2e-hero-copy .mono{font-size:10px;letter-spacing:.025em}
+  .c2e-hero-screens{grid-template-columns:minmax(0,1fr)}
+  .case-page .c2e-hero img.c2e-hero-secondary{display:none}
+}
+/* Shared footer navigation. Directional SVGs inherit the button foreground;
+   never use the blue project-card arrow on a blue primary button. */
+.case-page .case-links{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px 20px;flex-wrap:wrap;
+  margin-top:clamp(32px,5vw,54px);padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.case-page .case-links .case-back{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:0;border-bottom:0;
+  font-size:14px;font-weight:700;white-space:nowrap;
+}
+.case-page .case-links .case-back span{border-bottom:1px solid currentColor}
+.case-page .case-links .case-next{
+  display:inline-flex;align-items:center;justify-content:space-between;
+  gap:clamp(12px,3vw,32px);min-height:48px;padding:12px 16px;
+  margin-inline-start:auto;max-width:100%;color:#fff;
+}
+.case-page .case-links .case-next .arrow-icon{
+  display:block;flex:0 0 19px;width:19px;height:19px;color:currentColor;
+}
+.case-page .case-links .case-back .arrow-icon{
+  display:block;flex:0 0 16px;width:16px;height:16px;color:currentColor;
+}
+@media(max-width:420px){
+  .case-page .case-links{gap:8px 12px}
+  .case-page .case-links .case-next{gap:10px;padding:12px}
+}
+@media(max-width:340px){
+  .case-page .case-links .case-next{width:100%;margin-inline-start:0}
+}
