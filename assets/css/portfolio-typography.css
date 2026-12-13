@@ -490,7 +490,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
     opacity:1;transform:translateY(0);
     transition:opacity var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms),transform var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms);
   }
-  .motion-armed:not(.section-rule):not(.motion-reveal){opacity:0;transform:translateY(8px)}
+  .motion-armed:not(.section-rule):not(.motion-reveal){opacity:0;transform:translateY(8px);transition:none}
   .career-panel .job.motion-armed{transition-duration:300ms}
   .section-rule.motion-armed{position:relative;border-top-color:transparent}
   .section-rule.motion-armed::before{
@@ -498,7 +498,7 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
     transform-origin:left center;transform:scaleX(1);
     transition:transform var(--motion-reveal) var(--motion-ease);pointer-events:none;
   }
-  .section-rule.motion-armed:not(.motion-reveal)::before{transform:scaleX(0)}
+  .section-rule.motion-armed:not(.motion-reveal)::before{transform:scaleX(0);transition:none}
 }
 @media(prefers-reduced-motion:reduce){
   .header .nav,.header .nav .menu-list>a,.header .menu-toggle .menu-icon,.project-meta h3,.archive-row,.archive-row strong{transition:none!important}
