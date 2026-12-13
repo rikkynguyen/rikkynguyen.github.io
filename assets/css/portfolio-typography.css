@@ -393,3 +393,102 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 @media(prefers-reduced-motion:reduce){
   .header .menu-toggle .menu-icon{transition:none!important}
 }
+
+/* Motion polish — shared timing and restrained, one-shot movement. */
+:root{
+  --motion-tap:140ms;
+  --motion-hover:240ms;
+  --motion-icon:280ms;
+  --motion-menu:320ms;
+  --motion-reveal:400ms;
+  --motion-hero:600ms;
+  --motion-ease:cubic-bezier(.22,.68,.18,1);
+}
+.header .menu-toggle .menu-icon{transition-duration:var(--motion-icon)}
+.header .nav .menu-number,.header .nav .menu-item-arrow{display:none}
+.header .nav .menu-contact-arrow{display:inline-block}
+.hero h1 .hero-line-first{color:inherit}
+@media(max-width:760px){
+  .header{position:relative;z-index:6}
+  .header .menu-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    gap:8px;min-height:44px;padding:8px 12px;white-space:nowrap;
+    background:none;border:1px solid var(--line);color:var(--ink);
+  }
+  .header .menu-label{min-width:42px;text-align:center}
+  .header .nav{
+    position:absolute;top:100%;left:0;right:0;z-index:5;
+    display:flex;flex-direction:column;align-items:stretch;gap:0;
+    padding:8px 0 12px;background:var(--paper);border-bottom:1px solid var(--line);
+    max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);
+    overflow:auto;overscroll-behavior-y:contain;
+    visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);
+    transition:clip-path var(--motion-menu) var(--motion-ease),visibility 0s linear var(--motion-menu);
+  }
+  .header .nav.open{
+    visibility:visible;pointer-events:auto;clip-path:inset(0);
+    transition:clip-path var(--motion-menu) var(--motion-ease),visibility 0s;
+  }
+  .header .nav>a,.header .nav>a:last-child{
+    display:flex;align-items:center;justify-content:flex-start;gap:14px;
+    min-height:66px;padding:12px 6px;border:0;border-bottom:1px solid var(--line);
+    font:700 clamp(26px,5vw,30px)/1.15 var(--display-font);letter-spacing:-.035em;
+    color:var(--ink);opacity:0;transform:translateY(-6px);
+    transition:opacity 180ms ease,transform var(--motion-hover) var(--motion-ease),color var(--motion-hover) ease,background-color var(--motion-tap) ease;
+  }
+  .header .nav>a:last-child{border-bottom:0}
+  .header .nav>a:last-child::before{display:none}
+  .header .nav.open>a{opacity:1;transform:none;transition-delay:var(--menu-delay,0ms),var(--menu-delay,0ms),0ms,0ms}
+  .header .nav>a:nth-child(1){--menu-delay:30ms}
+  .header .nav>a:nth-child(2){--menu-delay:70ms}
+  .header .nav>a:nth-child(3){--menu-delay:110ms}
+  .header .nav>a:nth-child(4){--menu-delay:150ms}
+  .header .nav>a:nth-child(5){--menu-delay:190ms}
+  .header .nav .menu-number{display:block;flex:none;width:22px;color:var(--muted);font:500 11px/1.4 "IBM Plex Mono","Courier New",monospace;letter-spacing:.04em}
+  .header .nav .menu-item-label{flex:1;min-width:0}
+  .header .nav .menu-item-arrow{display:block;width:22px;height:22px;color:var(--blue)}
+  .header .nav>a:is(:active,:focus-visible){color:var(--blue);background:#2447f509}
+  .header .nav>a:focus-visible{outline-offset:-3px}
+}
+@media(max-width:340px){
+  .header{gap:8px}
+  .header .brand{gap:8px;font-size:16px}
+  .header .menu-toggle{gap:4px;padding-inline:8px}
+}
+.project-meta h3,.archive-row strong{
+  transition:color var(--motion-hover) ease,transform var(--motion-hover) var(--motion-ease);
+}
+.archive-row{transition:background-color var(--motion-hover) ease}
+@media(hover:hover) and (pointer:fine){
+  .project:hover .project-meta h3,.archive-row:hover strong{color:var(--blue)}
+  .archive-row:hover{background-color:#2447f506}
+  .archive-row:hover strong{transform:translateX(4px)}
+}
+.project:focus-visible .project-meta h3,.archive-row:focus-visible strong{color:var(--blue)}
+.archive-row:focus-visible{background-color:#2447f506}
+@keyframes portfolio-arrive{
+  from{opacity:.35;transform:translateY(var(--motion-distance,8px))}
+  to{opacity:1;transform:none}
+}
+@keyframes portfolio-rule{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+/* The portrait, mask and R move as one composition; their geometry is unchanged. */
+@media(prefers-reduced-motion:no-preference){
+  .hero h1>span{--motion-distance:12px;animation:portfolio-arrive var(--motion-hero) var(--motion-ease) both}
+  .hero h1>span+span{animation-delay:90ms}
+  .hero .intro,.hero .actions{animation:portfolio-arrive 500ms var(--motion-ease) both}
+  .hero .intro{animation-delay:110ms}
+  .hero .actions{animation-delay:160ms}
+  .hero-visual{--motion-distance:8px;animation:portfolio-arrive var(--motion-hero) var(--motion-ease) 100ms both}
+  .motion-reveal:not(.section-rule){animation:portfolio-arrive var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms) both}
+  .career-panel .job.motion-reveal{animation-duration:300ms}
+  .section-rule.motion-reveal{position:relative;border-top-color:transparent}
+  .section-rule.motion-reveal::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform-origin:left center;animation:portfolio-rule var(--motion-reveal) var(--motion-ease) both;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .header .nav,.header .nav>a,.header .menu-toggle .menu-icon,.project-meta h3,.archive-row,.archive-row strong{transition:none!important}
+  .hero h1>span,.hero .intro,.hero .actions,.hero-visual,.motion-reveal,.motion-reveal::before{animation:none!important}
+  .archive-row:hover strong{transform:none}
+}
