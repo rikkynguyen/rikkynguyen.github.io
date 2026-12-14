@@ -69,7 +69,7 @@
 
 /* Shared case-study image lightbox. Independent of motion preferences. */
 (() => {
-  const items = [...document.querySelectorAll('.case-page .showcase-preview img, .case-page .case-gallery > img, .case-page .bf-hero img')].filter(i=>!i.closest('a,button') && i.getAttribute('src'));
+  const items = [...document.querySelectorAll('.case-page .case-section img[alt]:not([alt=""]), .case-page .showcase-preview img, .case-page .case-gallery > img, .case-page .bf-hero img, .case-page .bankon-original')].filter(i=>!i.closest('a,button') && i.getAttribute('src'));
   if (!items.length || !window.HTMLDialogElement) return;
   const css = document.createElement('style');
   css.textContent = `
@@ -110,6 +110,7 @@
       const h=stage.clientHeight-parseFloat(pad.paddingTop)-parseFloat(pad.paddingBottom);
       const ratio=Math.min(w/full.naturalWidth,h/full.naturalHeight,1);
       full.style.width=Math.max(1,Math.round(full.naturalWidth*ratio*scale))+'px';
+      full.style.height=Math.max(1,Math.round(full.naturalHeight*ratio*scale))+'px';
     }
     stage.classList.toggle('zoomed',scale>1);
     stage.scrollTop=0;stage.scrollLeft=0;
@@ -122,7 +123,7 @@
     full.alt=title;dialog.querySelector('.lb-title').textContent=title;
     dialog.querySelector('.lb-count').textContent=(i+1)+' / '+items.length;
     button('prev').disabled=i===0;button('next').disabled=i===items.length-1;
-    full.style.width='1px';full.onload=()=>{if(current===token)zoom(1)};
+    full.style.width='1px';full.style.height='1px';full.onload=()=>{if(current===token)zoom(1)};
     full.onerror=()=>{if(current===token){dialog.querySelector('.lb-title').textContent='Image unavailable';button('in').disabled=true}};
     full.src=item.dataset.fullSrc||item.currentSrc||item.src;
     zoom(1);
