@@ -282,11 +282,16 @@ h1,h2,h3,.award-panel{font-family:var(--display-font);font-optical-sizing:auto;f
 .case-page :is(.showcase-item,.a2-screen,.a2-flow-original){cursor:default}
 .case-page .case-links > .primary:only-child{margin-inline-start:auto}
 
-/* Only UI screen showcases receive the common corner radius.
-   Cover panels, archive thumbnails, branding boards and the portrait stay square. */
+/* Only UI screen showcases receive the common corner radius, including
+   standalone full-width screenshots. Cover panels, archive thumbnails,
+   branding boards and the portrait stay square. */
 :root{--portfolio-image-radius:12px}
 .case-page .case-showcase .case-gallery:not(.ev-brand-grid) .showcase-preview,
 .case-page .case-showcase .case-gallery:not(.ev-brand-grid) .showcase-preview img,
+.case-page .case-showcase > .showcase-item .showcase-preview,
+.case-page .case-showcase > .showcase-item .showcase-preview img,
+.case-page .bf-hero > img,
+.case-page .case-showcase .ev-wide > img,
 .case-page .a2-solutions .a2-screen img{
   border-radius:var(--portfolio-image-radius);
 }
