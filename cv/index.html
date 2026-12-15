@@ -35,11 +35,11 @@ h1 span{color:var(--blue)}
 .contacts dt{font:500 9px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .contacts dd{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .contacts .portfolio{color:var(--blue);font-weight:600}
-.summary{margin-top:24px;padding:17px 0;border-block:1px solid var(--line);font-size:14px;line-height:1.55}
+.summary{margin-top:24px;padding:0 0 17px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
 .section{margin-top:25px}
 .section-title{display:flex;align-items:center;gap:10px;margin-bottom:13px;font:700 23px/1.1 var(--display);letter-spacing:-.045em}
 .section-title .num{font:600 12px/1.2 var(--mono);letter-spacing:.02em;color:var(--blue);flex:none}
-.section-title::after{content:"";height:1px;background:var(--line);flex:1;min-width:10px}
+
 .jobs{list-style:none;margin:0;padding:0}.job{padding:10px 0;border-bottom:1px solid var(--line)}
 .job:first-child{padding-top:0}.job:last-child{border:0;padding-bottom:0}
 .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
@@ -59,7 +59,7 @@ h1 span{color:var(--blue)}
 @media print{
 html,body{background:var(--paper)!important;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .tools{display:none!important}.sheet{width:210mm;max-width:none;margin:0;padding:11mm 13mm 9mm;box-shadow:none}
-.hero{grid-template-columns:46mm minmax(0,1fr);gap:6mm;align-items:center}.visual{grid-area:auto;aspect-ratio:1/1.08}.identity{display:block}.name-block{grid-column:auto}h1{font-size:31pt;white-space:nowrap}.role{font-size:17pt}.fullname{font-size:10pt}.contacts{grid-template-columns:1fr 1fr;margin-top:4mm;gap:2.5mm 4mm}.contacts>div{padding-top:1.5mm}.contacts dd{font-size:9pt}.contacts dt{font-size:7pt}.summary{font-size:10pt;margin-top:5mm;padding:3.5mm 0}.section{margin-top:5mm}.section-title{font-size:15pt;margin-bottom:2.8mm}.section-title .num{font-size:8.5pt}.job{padding:2.3mm 0}.job h3,.item h3{font-size:10.5pt}.job .position,.item p,.job .description{font-size:9.3pt}.job time,.period{font-size:8pt}.cols,.education{grid-template-columns:1fr 1fr;gap:7mm}.item+.item{margin-top:3mm}.footer{margin-top:5mm;padding-top:3mm;font-size:8pt}.job,.item,.section-title,.hero,.education{break-inside:avoid}a{text-decoration:none}
+.hero{grid-template-columns:46mm minmax(0,1fr);gap:6mm;align-items:center}.visual{grid-area:auto;aspect-ratio:1/1.08}.identity{display:block}.name-block{grid-column:auto}h1{font-size:31pt;white-space:nowrap}.role{font-size:17pt}.fullname{font-size:10pt}.contacts{grid-template-columns:1fr 1fr;margin-top:4mm;gap:2.5mm 4mm}.contacts>div{padding-top:1.5mm}.contacts dd{font-size:9pt}.contacts dt{font-size:7pt}.summary{font-size:10pt;margin-top:5mm;padding:0 0 3.5mm}.section{margin-top:5mm}.section-title{font-size:15pt;margin-bottom:2.8mm}.section-title .num{font-size:8.5pt}.job{padding:2.3mm 0}.job h3,.item h3{font-size:10.5pt}.job .position,.item p,.job .description{font-size:9.3pt}.job time,.period{font-size:8pt}.cols,.education{grid-template-columns:1fr 1fr;gap:7mm}.item+.item{margin-top:3mm}.footer{margin-top:5mm;padding-top:3mm;font-size:8pt}.job,.item,.section-title,.hero,.education{break-inside:avoid}a{text-decoration:none}
 }
 </style>
 </head>
@@ -80,7 +80,7 @@ html,body{background:var(--paper)!important;margin:0;padding:0;-webkit-print-col
 <div><dt>Portfolio</dt><dd><a class="portfolio" href="/">rikkynguyen.github.io ↗</a></dd></div>
 </dl></div>
 </header>
-<p class="summary">UX/UI designer with a background in visual design and front-end development. I bring clarity to complex digital products through thoughtful interactions, structured interfaces and consistent visual systems, working closely with development teams.</p>
+<p class="summary">I’m a UX/UI designer focused on making complex digital products intuitive and easy to use. I turn user needs and business requirements into clear workflows, purposeful interfaces and scalable design systems, collaborating closely with product and development teams.</p>
 <section class="section" aria-labelledby="experience"><h2 class="section-title" id="experience"><span class="num">01 /</span> Experience</h2>
 <ol class="jobs">
 <li class="job"><div class="job-head"><h3>Spiderbox / SBOX</h3><span class="period">2023–Present</span></div><p class="position">UX/UI Designer</p><p class="description">Designing web applications and digital product experiences across client domains, including learning management systems. Focus on user flows, clear information hierarchy, interface consistency and collaboration with developers.</p></li>
@@ -97,8 +97,8 @@ html,body{background:var(--paper)!important;margin:0;padding:0;-webkit-print-col
 </section>
 <section class="section" aria-labelledby="capabilities"><h2 class="section-title" id="capabilities"><span class="num">03 /</span> Capabilities</h2>
 <div class="item"><h3>Experience design</h3><p>UX research, user flows, information architecture, interaction design</p></div>
-<div class="item"><h3>Interface design</h3><p>Responsive UI, design systems, prototyping, visual design</p></div>
-<div class="item"><h3>Tools &amp; collaboration</h3><p>Figma, front-end development background, developer collaboration</p></div>
+<div class="item"><h3>Interface design</h3><p>Responsive UI, design systems, interaction patterns, prototyping</p></div>
+<div class="item"><h3>Tools &amp; collaboration</h3><p>Figma, design handoff, technical understanding, cross-functional collaboration</p></div>
 </section>
 </div>
 <section class="section" aria-labelledby="education"><h2 class="section-title" id="education"><span class="num">04 /</span> Education &amp; recognition</h2>
