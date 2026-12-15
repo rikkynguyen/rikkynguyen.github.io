@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f5f3ed">
+<title>Rikky Nguyen — CV</title>
+<link rel="icon" href="/assets/favico/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f3ed;--ink:#191b22;--blue:#2447f5;--muted:#60616b;--line:#d8d8d2;--display:"Bricolage Grotesque",Inter,Arial,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#e7e5df;color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--blue);text-decoration:underline}a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+p,h1,h2,h3,dl,dd{margin:0}
+.tools{max-width:860px;margin:24px auto 12px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 4px;font-size:12px;font-weight:600}
+.tools button{font:inherit;border:0;background:var(--blue);color:white;padding:10px 16px;cursor:pointer}
+.tools button:hover{background:#182fc5}.tools a{color:var(--muted)}
+.sheet{max-width:860px;margin:0 auto 32px;padding:44px 48px 36px;background:var(--paper);box-shadow:0 10px 45px #191b2210}
+.hero{display:grid;grid-template-columns: minmax(0, 1fr) minmax(0,2.2fr);gap:26px;align-items:center}
+.visual{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1/1.08;background:#dce2f0;border-radius:12px}
+.visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,#2447f50c 1px,transparent 1px),linear-gradient(to bottom,#2447f50c 1px,transparent 1px);background-size:12.5% 12.5%}
+.mark{position:absolute;color:var(--blue);left:7%;top:7%;width:66%;height:86%;opacity:.88}
+.portrait{position:absolute;bottom:0;right:-7%;width:95%;height:100%;object-fit:contain;object-position:right bottom;filter:grayscale(1) contrast(1.33) brightness(1.12);z-index:1}
+.identity{min-width:0}
+h1{font:800 clamp(32px,5.9vw,58px)/.98 var(--display);letter-spacing:-.065em;white-space:nowrap}
+h1 span{color:var(--blue)}
+.role{font:700 clamp(20px,3vw,28px)/1.12 var(--display);letter-spacing:-.045em;color:var(--blue);margin-top:8px}
+.fullname{font-size:15px;color:var(--muted);margin-top:4px}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:22px}
+.contacts>div{min-width:0;border-top:1px solid var(--line);padding-top:8px}
+.contacts dt{font:500 9px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.contacts dd{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.contacts .portfolio{color:var(--blue);font-weight:600}
+.summary{margin-top:24px;padding:17px 0;border-block:1px solid var(--line);font-size:14px;line-height:1.55}
+.section{margin-top:25px}
+.section-title{display:flex;align-items:center;gap:10px;margin-bottom:13px;font:700 23px/1.1 var(--display);letter-spacing:-.045em}
+.section-title .num{font:600 12px/1.2 var(--mono);letter-spacing:.02em;color:var(--blue);flex:none}
+.section-title::after{content:"";height:1px;background:var(--line);flex:1;min-width:10px}
+.jobs{list-style:none;margin:0;padding:0}.job{padding:10px 0;border-bottom:1px solid var(--line)}
+.job:first-child{padding-top:0}.job:last-child{border:0;padding-bottom:0}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.job h3,.item h3{font:700 15px/1.3 Inter,Arial,sans-serif;letter-spacing:-.025em}
+.job time,.period{font:500 11px/1.35 var(--mono);white-space:nowrap;color:var(--muted)}
+.job .position,.item p{font-size:13px;color:var(--muted);line-height:1.45}
+.job .description{font-size:13px;margin-top:5px;line-height:1.5}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}.item+.item{margin-top:12px}
+.item h3{margin-bottom:2px}.item h3 a:hover{color:var(--blue)}
+.education{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.footer{display:flex;justify-content:space-between;gap:14px;margin-top:25px;padding-top:12px;border-top:1px solid var(--line);font:500 10px/1.4 var(--mono);color:var(--muted)}
+.footer span:last-child{color:var(--blue)}
+@media(max-width:900px){.tools{margin-inline:20px}.sheet{margin-inline:20px;padding:34px}}
+@media(max-width:640px){.tools{margin:14px 16px 10px}.sheet{margin:0;padding:24px 20px 28px;box-shadow:none}.hero{grid-template-columns:116px minmax(0,1fr);gap:15px;align-items:start}.identity{display:contents}.visual{grid-area:1/1/3/2;align-self:start}.name-block{grid-column:2;align-self:center}h1{font-size:clamp(25px,5.5vw,38px);white-space:normal}.role{font-size:20px}.fullname{font-size:13px}.contacts{grid-column:1/-1;margin-top:4px;gap:12px 18px}.contacts dd{font-size:13px}.cols{grid-template-columns:1fr;gap:0}.education{gap:18px}.section-title{font-size:22px}.job-head{align-items:start}.job time,.period{font-size:10px}.summary{margin-top:20px}}
+@media(max-width:345px){.hero{grid-template-columns:92px minmax(0,1fr)}.contacts{grid-template-columns:1fr}.education{grid-template-columns:1fr}.job-head{flex-wrap:wrap;gap:2px 8px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+html,body{background:var(--paper)!important;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tools{display:none!important}.sheet{width:210mm;max-width:none;margin:0;padding:11mm 13mm 9mm;box-shadow:none}
+.hero{grid-template-columns:46mm minmax(0,1fr);gap:6mm;align-items:center}.visual{grid-area:auto;aspect-ratio:1/1.08}.identity{display:block}.name-block{grid-column:auto}h1{font-size:31pt;white-space:nowrap}.role{font-size:17pt}.fullname{font-size:10pt}.contacts{grid-template-columns:1fr 1fr;margin-top:4mm;gap:2.5mm 4mm}.contacts>div{padding-top:1.5mm}.contacts dd{font-size:9pt}.contacts dt{font-size:7pt}.summary{font-size:10pt;margin-top:5mm;padding:3.5mm 0}.section{margin-top:5mm}.section-title{font-size:15pt;margin-bottom:2.8mm}.section-title .num{font-size:8.5pt}.job{padding:2.3mm 0}.job h3,.item h3{font-size:10.5pt}.job .position,.item p,.job .description{font-size:9.3pt}.job time,.period{font-size:8pt}.cols,.education{grid-template-columns:1fr 1fr;gap:7mm}.item+.item{margin-top:3mm}.footer{margin-top:5mm;padding-top:3mm;font-size:8pt}.job,.item,.section-title,.hero,.education{break-inside:avoid}a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="CV actions"><a href="/">← Back to portfolio</a><button type="button" id="print">Print / Save PDF ↗</button></nav>
+<main class="sheet" aria-label="Curriculum vitae">
+<header class="hero">
+<div class="visual">
+<svg class="mark" viewBox="0 0 54 80" aria-hidden="true"><path fill="currentColor" d="M0 80L26.6667 60L53.3333 80V66.6667L35.5556 53.3333L53.3333 40L0 0V13.3333L35.5556 40L26.6667 46.6667L0 26.6667V80ZM10.2556 58.9733V47.6933L17.7778 53.3333L10.2556 58.9733Z"/></svg>
+<img class="portrait" src="/assets/images/rikky.png" alt="Portrait of Rikky Nguyen" width="579" height="897">
+</div>
+<div class="identity">
+<div class="name-block"><h1>Rikky Nguyen<span>.</span></h1><p class="role">UX/UI Designer</p><p class="fullname">Nguyễn Trung Trực</p></div>
+<dl class="contacts">
+<div><dt>Location</dt><dd>Ho Chi Minh City, Vietnam</dd></div>
+<div><dt>Email</dt><dd><a href="mailto:rikkysteven@gmail.com">rikkysteven@gmail.com</a></dd></div>
+<div><dt>Phone</dt><dd><a href="tel:+84961697976">+84 961 697 976</a></dd></div>
+<div><dt>Portfolio</dt><dd><a class="portfolio" href="/">rikkynguyen.github.io ↗</a></dd></div>
+</dl></div>
+</header>
+<p class="summary">UX/UI designer with a background in visual design and front-end development. I bring clarity to complex digital products through thoughtful interactions, structured interfaces and consistent visual systems, working closely with development teams.</p>
+<section class="section" aria-labelledby="experience"><h2 class="section-title" id="experience"><span class="num">01 /</span> Experience</h2>
+<ol class="jobs">
+<li class="job"><div class="job-head"><h3>Spiderbox / SBOX</h3><span class="period">2023–Present</span></div><p class="position">UX/UI Designer</p><p class="description">Designing web applications and digital product experiences across client domains, including learning management systems. Focus on user flows, clear information hierarchy, interface consistency and collaboration with developers.</p></li>
+<li class="job"><div class="job-head"><h3>NFQ Asia / 8Bit Rockstars</h3><span class="period">2018–2023</span></div><p class="position">UI Designer &amp; Front-end Developer</p></li>
+<li class="job"><div class="job-head"><h3>Construct Digital</h3><span class="period">2016–2018</span></div><p class="position">Designer</p></li>
+<li class="job"><div class="job-head"><h3>AES Vietnam</h3><span class="period">2015–2016</span></div><p class="position">UI Designer &amp; Front-end Developer</p></li>
+<li class="job"><div class="job-head"><h3>April+ Agency</h3><span class="period">2015</span></div><p class="position">Intern Creative Designer</p></li>
+</ol></section>
+<div class="cols">
+<section class="section" aria-labelledby="work"><h2 class="section-title" id="work"><span class="num">02 /</span> Selected work</h2>
+<div class="item"><h3><a href="/case-studies/bluefit/">Bluefit</a></h3><p>Dashboards, task management and operational tools for sports centres.</p></div>
+<div class="item"><h3><a href="/case-studies/cms/">CMS</a></h3><p>Management interfaces and resident information workflows.</p></div>
+<div class="item"><h3><a href="/case-studies/alert2me/">Alert2Me</a></h3><p>Mobile interfaces for map-based event discovery and alerts.</p></div>
+</section>
+<section class="section" aria-labelledby="capabilities"><h2 class="section-title" id="capabilities"><span class="num">03 /</span> Capabilities</h2>
+<div class="item"><h3>Experience design</h3><p>UX research, user flows, information architecture, interaction design</p></div>
+<div class="item"><h3>Interface design</h3><p>Responsive UI, design systems, prototyping, visual design</p></div>
+<div class="item"><h3>Tools &amp; collaboration</h3><p>Figma, front-end development background, developer collaboration</p></div>
+</section>
+</div>
+<section class="section" aria-labelledby="education"><h2 class="section-title" id="education"><span class="num">04 /</span> Education &amp; recognition</h2>
+<div class="education"><div class="item"><h3>RMIT Vietnam</h3><p>Bachelor of Multimedia Design</p></div><div class="item"><h3>Silver Award · 2013</h3><p>RMIT Vietnam Design Showcase</p></div></div>
+</section>
+<footer class="footer"><span>Form follows thought.</span><span>CV / 2026</span></footer>
+</main>
+<script>document.getElementById('print').addEventListener('click',async()=>{if(document.fonts){try{await document.fonts.ready}catch(e){}}window.print()});</script>
+</body></html>
